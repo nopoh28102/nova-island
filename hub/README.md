@@ -1,6 +1,6 @@
 # Nova Productivity Hub — Edition 2 (Community Extension)
 
-This branch adds six integrated features to the Music Island Local fork of Nova Island 1.6.0.
+This branch adds six integrated features to the Music Island Local fork of Nova Island 1.7.0.
 
 ## Features
 1. **Command Center:** open with Ctrl+Shift+Space or the ✦ button beside Settings. Search installed apps, index a user-chosen folder (maximum 1600 files, four subfolder levels), perform arithmetic expressions beginning with =. Only approved actions can execute; it is not a shell.
@@ -20,6 +20,8 @@ This branch adds six integrated features to the Music Island Local fork of Nova 
 - UI and Phone Connect still need manual validation on a real Windows PC/phone after CI.
 
 ## Build and tests
+
+This integration branch uses the final upstream Electron source snapshot (`a711e2b`) so all community additions remain in the same application. The later Rust rewrite is a separate migration and is not included in this build. Windows runtime verification remains necessary.
 The updated GitHub workflow runs the existing local-music integration, prepares the separate fork product, integrates hub/apply.cjs, checks JavaScript syntax, runs Node tests for logic and the phone server, and builds x64 Setup and Portable EXE artifacts.
 
 Local source preview on Windows (after running local-music integration and prepare-build first):

@@ -1,5 +1,5 @@
 // Makes the fork's build independent of the official application and update channel.
-// Source base: NOVA-TECH-KIT/nova-island v1.6.0 (GPL-3.0-only).
+// Source base: NOVA-TECH-KIT/nova-island v1.7.0 (GPL-3.0-only).
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -7,8 +7,8 @@ const root = path.resolve(process.argv[2] || '.');
 const dir = __dirname;
 const packagePath = path.join(root, 'package.json');
 const pkg = JSON.parse(fs.readFileSync(packagePath, 'utf8'));
-if (pkg.name !== 'nova-island' || pkg.version !== '1.6.0') {
-  throw new Error('Expected Nova Island v1.6.0 source checkout');
+if (pkg.name !== 'nova-island' || pkg.version !== '1.7.0') {
+  throw new Error('Expected Nova Island v1.7.0 source checkout');
 }
 if (!fs.existsSync(path.join(root, 'local-music.js'))) {
   throw new Error('Apply the local-music integration first');
