@@ -1,5 +1,5 @@
 'use strict';
-// Applies only to a Nova Island v1.6.0 source checkout after local-music integration.
+// Applies only to a Nova Island v1.7.0 source checkout after local-music integration.
 // Keeps signed external plugin protections intact and does not run untrusted plugin code.
 const fs=require('node:fs');
 const path=require('node:path');
@@ -14,7 +14,7 @@ function edit(filename,from,to,marker){
   console.log('Integrated:',filename);
 }
 const p=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
-if(p.version!=='1.6.0')throw Error('Expected Nova Island 1.6.0');
+if(p.version!=='1.7.0')throw Error('Expected Nova Island 1.7.0');
 edit('nova.js',"const plugins = require('./plugins');","const plugins = require('./plugins');\nconst hub = require('./hub/main.cjs');","const hub = require('./hub/main.cjs');");
 edit('nova.js','  createWindow();','  createWindow();\n  hub.start();','  hub.start();');
 edit('nova.js',"        send('media', data);","        send('media', data);\n        hub.onMedia(data);","        hub.onMedia(data);");

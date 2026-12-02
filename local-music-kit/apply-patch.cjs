@@ -1,4 +1,4 @@
-// Applies the local-music source extension to an unpacked Nova Island v1.6.0 checkout.
+// Applies the local-music source extension to an unpacked Nova Island v1.7.0 checkout.
 // Does NOT modify installed executable or weaken Nova's plugin signatures.
 'use strict';
 const fs = require('fs');
@@ -6,8 +6,8 @@ const path = require('path');
 const root = path.resolve(process.argv[2] || '.');
 const addon = __dirname;
 const expected = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-if (expected.name !== 'nova-island' || expected.version !== '1.6.0') {
-  console.error('Expected a Nova Island v1.6.0 source checkout. Found', expected.name, expected.version);
+if (expected.name !== 'nova-island' || expected.version !== '1.7.0') {
+  console.error('Expected a Nova Island v1.7.0 source checkout. Found', expected.name, expected.version);
   process.exit(1);
 }
 function patch(file, from, to, check) {

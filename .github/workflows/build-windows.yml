@@ -3,7 +3,7 @@ name: Build Music Island Local for Windows
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'feat/nova-hub-2']
+    branches: [main, 'feat/nova-hub-2', 'integration/upstream-electron-1.7']
     paths:
       - '.github/workflows/build-windows.yml'
       - 'local-music-kit/**'
@@ -15,6 +15,9 @@ on:
       - 'prefs/**'
       - 'views/**'
       - 'hub/**'
+      - 'renderer.js'
+      - 'style.css'
+      - 'helper/**'
 
 concurrency:
   group: music-island-${{ github.ref }}
